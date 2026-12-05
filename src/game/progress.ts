@@ -61,7 +61,7 @@ export function recordWin(p: Progress, levelId: string, stars: number, day: stri
 
 export function useProgress() {
   const [progress, setProgress] = useState<Progress>(load);
-  useEffect(() => localStorage.setItem(KEY, JSON.stringify(progress)), [progress]);
+  useEffect(() => { try { localStorage.setItem(KEY, JSON.stringify(progress)); } catch { /* storage unavailable */ } }, [progress]);
   const win = useCallback((levelId: string, stars: number) => {
     const r = recordWin(progress, levelId, stars, today());
     setProgress(r.next);
